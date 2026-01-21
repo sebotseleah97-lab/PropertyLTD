@@ -1,0 +1,52 @@
+﻿@page
+@model PropertyLTD.Pages.FruitStoreModel
+@{
+    ViewData["Title"] = "Fruit Store";
+}
+
+<header style="background-color:#800080; color:white; padding:15px; text-align:center;">
+    <h1>Fruit Store Inventory</h1>
+</header>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <p style="text-align:center; color:green; font-weight:bold;">@Model.Message</p>
+}
+
+<h2 style="text-align:center; color:#4B0082;">Available Fruits</h2>
+
+<form method="post">
+    <table style="margin:auto; border-collapse: collapse; width:70%; border:1px solid #800080;">
+        <tr style="background-color:#800080; color:white;">
+            <th style="padding:10px;">Fruit</th>
+            <th style="padding:10px;">Price (R)</th>
+            <th style="padding:10px;">Stock Quantity</th>
+            <th style="padding:10px;">Buy</th>
+            <th style="padding:10px;">Add to Cart</th>
+        </tr>
+        @foreach (var fruit in Model.Fruits)
+        {
+            <tr style="text-align:center;">
+                <td style="border:1px solid #800080; padding:10px;">@fruit.Name</td>
+                <td style="border:1px solid #800080; padding:10px;">@fruit.Price</td>
+                <td style="border:1px solid #800080; padding:10px;">@fruit.StockQuantity</td>
+                <td style="border:1px solid #800080; padding:10px;">
+                    <button type="submit" name="SelectedFruit" value="@fruit.Name" formaction="?handler=Buy"
+                            style="background-color:#800080; color:white; padding:8px 15px; border:none; border-radius:5px; cursor:pointer;">
+                        Buy
+                    </button>
+                </td>
+                <td style="border:1px solid #800080; padding:10px;">
+                    <button type="submit" name="SelectedFruit" value="@fruit.Name" formaction="?handler=AddToCart"
+                            style="background-color:#800080; color:white; padding:8px 15px; border:none; border-radius:5px; cursor:pointer;">
+                        Add to Cart
+                    </button>
+                </td>
+            </tr>
+        }
+    </table>
+</form>
+
+<div style="text-align:center; margin-top:20px;">
+    <a href="/Cart" style="background-color:#800080; color:white; padding:10px 20px; text-decoration:none; border-radius:5px;">View Cart</a>
+</div>

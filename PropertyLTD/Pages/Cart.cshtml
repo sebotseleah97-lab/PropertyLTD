@@ -1,0 +1,75 @@
+﻿@page
+@model PropertyLTD.Pages.CartModel
+@{
+    ViewData["Title"] = "Your Cart";
+}
+
+<header style="background-color:#800080; color:white; padding:15px; text-align:center;">
+    <h1>Your Cart</h1>
+</header>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <p style="text-align:center; color:green; font-weight:bold;">@Model.Message</p>
+}
+
+@if (Model.Cart.Count == 0)
+{
+    <p style="text-align:center; font-weight:bold;">Your cart is empty!</p>
+}
+else
+{
+    <table style="margin:auto; border-collapse: collapse; width:70%; border:1px solid #800080;">
+        <tr style="background-color:#800080; color:white;">
+            <th style="padding:10px;">Fruit</th>
+            <th style="padding:10px;">Price (R)</th>
+            <th style="padding:10px;">Quantity</th>
+            <th style="padding:10px;">Subtotal (R)</th>
+            <th style="padding:10px;">Actions</th>
+        </tr>
+
+        @foreach (var fruit in Model.Cart)
+        {
+            <tr style="text-align:center;">
+                <td style="border:1px solid #800080; padding:10px;">@fruit.Name</td>
+                <td style="border:1px solid #800080; padding:10px;">@fruit.Price</td>
+
+                <!-- Update quantity -->
+                <td style="border:1px solid #800080; padding:10px;">
+                    <form method="post">
+                        <input type="hidden" name="UpdateFruit" value="@fruit.Name" />
+                        <input type="number" name="NewQuantity" value="@fruit.StockQuantity" min="1"
+                               style="width:50px; text-align:center;" />
+                        <button type="submit" formaction="?handler=Update"
+                                style="background-color:#800080; color:white; border:none; padding:5px 10px; border-radius:5px; cursor:pointer;">
+                            Update
+                        </button>
+                    </form>
+                </td>
+
+                <td style="border:1px solid #800080; padding:10px;">@(fruit.Price* fruit.StockQuantity)</td>
+
+                <!-- Remove item -->
+                <td style="border:1px solid #800080; padding:10px;">
+                    <form method="post">
+                        <input type="hidden" name="RemoveFruit" value="@fruit.Name" />
+                        <button type="submit" formaction="?handler=Remove"
+                                style="background-color:red; color:white; border:none; padding:5px 10px; border-radius:5px; cursor:pointer;">
+                            Remove
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+
+        <tr style="text-align:center; font-weight:bold;">
+            <td colspan="3" style="border:1px solid #800080; padding:10px;">Total</td>
+            <td style="border:1px solid #800080; padding:10px;">@Model.TotalPrice</td>
+            <td style="border:1px solid #800080; padding:10px;"></td>
+        </tr>
+    </table>
+}
+
+<div style="text-align:center; margin-top:20px;">
+    <a href="/FruitStore" style="background-color:#800080; color:white; padding:10px 20px; text-decoration:none; border-radius:5px;">Back to Store</a>
+</div>

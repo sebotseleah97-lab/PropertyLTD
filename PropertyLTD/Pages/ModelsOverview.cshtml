@@ -1,0 +1,41 @@
+﻿@page
+@model PropertyLTD.Pages.ModelsOverviewModel
+@{
+    ViewData["Title"] = "Models Overview";
+}
+
+<h1>Requirement Models</h1>
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Price</th>
+        <th>Stock</th>
+    </tr>
+    @foreach (var req in Model.Requirements)
+    {
+        <tr>
+            <td>@req.Id</td>
+            <td>@req.Name</td>
+            <td>@req.Description</td>
+            <td>@req.Price</td>
+            <td>@req.StockQuantity</td>
+        </tr>
+    }
+</table>
+
+<h1>Architecture Models</h1>
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>Layer</th>
+        <th>Responsibility</th>
+    </tr>
+    @foreach (var arch in Model.Architectures)
+    {
+        <tr>
+            <td>@arch.Layer</td>
+            <td>@arch.Responsibility</td>
+        </tr>
+    }
+</table>

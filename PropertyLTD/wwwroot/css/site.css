@@ -1,0 +1,46 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    color: #4B0082; /* Dark purple text */
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #800080; /* Purple */
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+h1, h2 {
+    color: #4B0082; /* Dark purple headings */
+}
+
+table {
+    width: 60%;
+    margin: 20px auto;
+    border-collapse: collapse;
+}
+
+table, th, td {
+    border: 1px solid #800080;
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+}
+
+button {
+    background-color: #800080;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+    button:hover {
+        background-color: #4B0082;
+    }
